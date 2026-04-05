@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - The Art of Street Photography</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      background: #121212; /* Fallback */
+      min-height: 100vh;
+    }
+
+    /* Fixed Background to maintain the aesthetic */
+    .bg-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(45deg, #1a1a2e, #16213e);
+      z-index: -2;
+    }
+
+    .bg-image {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-image: url('https://i.pinimg.com/736x/3d/02/64/3d02647f58f243e1bccc9b268435417d.jpg');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.3;
+      z-index: -1;
+    }
+
+    /* Navigation */
+    nav {
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: 0.3s;
+    }
+
+    nav a:hover { color: #00d2ff; }
+
+    /* Layout */
+    .container {
+      max-width: 1000px;
+      margin: 50px auto;
+      padding: 0 20px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      color: #00d2ff;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    /* Content Sections */
+    .section-card {
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      margin-bottom: 40px;
+      overflow: hidden;
+      transition: transform 0.4s ease;
+    }
+
+    .section-card:hover {
+      transform: scale(1.02);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .section-image {
+      flex: 1;
+      height: 350px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .section-text {
+      flex: 1.2;
+      padding: 40px;
+    }
+
+    /* Alternating layout for dynamics */
+    .section-card:nth-child(even) {
+      flex-direction: row-reverse;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      margin-bottom: 15px;
+    }
+
+    .accent-blue h2 { color: #00d2ff; }
+    .accent-gold h2 { color: #ffd700; }
+    .accent-pink h2 { color: #ff007a; }
+
+    p {
+      line-height: 1.7;
+      color: #ddd;
+      font-weight: 300;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-card { animation: fadeInUp 0.8s ease backwards; }
+    .section-card:nth-child(1) { animation-delay: 0.2s; }
+    .section-card:nth-child(2) { animation-delay: 0.4s; }
+    .section-card:nth-child(3) { animation-delay: 0.6s; }
+
+    @media (max-width: 768px) {
+      .section-card { flex-direction: column !important; }
+      .section-image { width: 100%; height: 200px; }
+      header h1 { font-size: 2.5rem; }
+    }
+    
+    
+        
+  </style>
+</head>
+<body>
+
+  <div class="bg-overlay"></div>
+  <div class="bg-image"></div>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html" style="color: #00ff1a;">About</a>
+    <a href="features.html">Features</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <div class="container">
+    <header>
+      <p>The Background</p>
+      <h1>About the Craft</h1>
+    </header>
+
+    <div class="section-card accent-gold">
+      <div class="section-image" style="background-image: url('https://www.langly.co/cdn/shop/articles/MG_1388_1_2048x2048.jpg?v=1628554838');"></div>
+      <div class="section-text">
+        <h2>Origins of Street</h2>
+        <p>Born in the early 20th century, street photography emerged as cameras became portable. It moved art out of the controlled studio and into the chaotic beauty of the city, capturing the "decisive moment" that would otherwise be lost to time.</p>
+      </div>
+    </div>
+
+    <div class="section-card accent-gold">
+      <div class="section-image" style="background-image: url('https://cdn.britannica.com/97/68997-050-3EAB552B/Henri-Cartier-Bresson.jpg');"></div>
+      <div class="section-text">
+        <h2>The Visionaries</h2>
+        <p>From <strong>Henri Cartier-Bresson's</strong> geometric precision to the hidden, soulful archives of <strong>Vivian Maier</strong>, the genre has been shaped by those who could see the extraordinary in the ordinary. These pioneers taught us that the camera is an extension of the eye.</p>
+      </div>
+    </div>
+
+    <div class="section-card accent-gold">
+      <div class="section-image" style="background-image: url('https://i.pinimg.com/avif/736x/08/4b/9c/084b9c6f9f52d209d02a126fbeca783a.avf');"></div>
+      <div class="section-text">
+        <h2>Posed vs Candid</h2>
+        <p>Unlike portrait or fashion photography, street photography thrives on the lack of control. While other genres focus on perfection and posing, street photography celebrates the raw, the blurred, and the authentic—the truth of a moment that wasn't staged.</p>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

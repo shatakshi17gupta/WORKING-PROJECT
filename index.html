@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Art of Street Photography</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      height: 100%;
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* Background Image Layer */
+    .hero-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                        url('https://i.pinimg.com/736x/2c/bd/80/2cbd80f9aafb3239075d92caabdec3f3.jpg'); /* Replace with your image */
+      background-size: cover;
+      background-position: center;
+      z-index: -1;
+      transform: scale(1.1);
+    }
+
+    /* Transparent Navigation */
+    nav {
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 20px;
+      font-weight: 400;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      transition: 0.3s;
+      text-transform: uppercase;
+    }
+
+    nav a:hover {
+      color: #ffd700; /* Gold accent */
+    }
+
+    /* Main Content Wrapper */
+    .wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(100vh - 70px);
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      margin-bottom: 20px;
+      text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+      line-height: 1.1;
+    }
+
+    /* Glassmorphism Card */
+    .content-card {
+      max-width: 800px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      padding: 40px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 25px 45px rgba(0,0,0,0.2);
+      margin-top: 20px;
+    }
+
+    h2 {
+      font-size: 2rem;
+      color: #ffd700; /* Gold accent */
+      margin-bottom: 15px;
+      letter-spacing: 2px;
+    }
+
+    p {
+      line-height: 1.8;
+      font-weight: 300;
+      font-size: 1.1rem;
+    }
+
+    /* Subtle Floating Animation */
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+
+    .content-card {
+      animation: float 6s ease-in-out infinite;
+    }
+    
+
+  </style>
+</head>
+<body>
+
+  <div class="hero-bg"></div>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="features.html">Features</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <div class="wrapper">
+    <h1>The Art of <br>Street Photography</h1>
+    
+    <div class="content-card">
+      <h2>Welcome</h2>
+      <p>Street photography captures the raw, unfiltered essence of everyday life. It is about finding beauty in ordinary moments, documenting culture, and telling stories through candid images. I chose this topic because photography is not just about pictures—it’s about perspective, emotion, and history. This site explores the world of street photography, its origins, techniques, and examples that inspire creativity.</p>
+    </div>
+  </div>
+
+</body>
+</html>

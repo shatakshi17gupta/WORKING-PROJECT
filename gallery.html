@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery - The Art of Street Photography</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #0f0f0f;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* Vibrant Background Gradient */
+    .bg-gradient {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: radial-gradient(circle at top right, #e5145d, #960db8c8);
+      z-index: -1;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    nav a {
+      color: #aaa;
+      text-decoration: none;
+      margin: 0 15px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      transition: 0.3s;
+    }
+
+    nav a:hover { color: #fff203; }
+
+    header {
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      background: linear-gradient(to right, #41dfed, #ffe100);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Gallery Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+      padding: 20px;
+      max-width: 1200px;
+      margin: 0 auto 50px auto;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 15px;
+      height: 450px;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-10px);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.5s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.1);
+      filter: blur(2px) brightness(0.7);
+    }
+
+    /* Story Overlay */
+    .overlay {
+      position: absolute;
+      bottom: -100%;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 30px;
+      transition: bottom 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      text-align: center;
+    }
+
+    .gallery-item:hover .overlay {
+      bottom: 0;
+    }
+
+    .overlay h3 {
+      font-family: 'Playfair Display', serif;
+      color: #ffd700;
+      margin-bottom: 10px;
+      font-size: 1.5rem;
+    }
+
+    .overlay p {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    /* Monochrome Class */
+    .monochrome img {
+      filter: grayscale(100%);
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 2rem; }
+      .gallery-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-gradient"></div>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="features.html">Features</a>
+    <a href="gallery.html" style="color: #ffd700;">Gallery</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <header>
+    <h1>The Urban Narrative</h1>
+    <p>A collection of stories frozen in time.</p>
+  </header>
+
+  <div class="gallery-grid">
+
+    <div class="gallery-item">
+      <img src="https://i.pinimg.com/avif/1200x/eb/31/77/eb317731ea42a80ede7e4cb4592e34f2.avf" alt="Delhi-6">
+      <div class="overlay">
+        <h3>Old Delhi Echoes</h3>
+        <p>A frame captured at the heart of Chandni Chowk. As the auto-rickshaw's horn cuts through the morning haze, a thousand pigeons take flight in a chaotic, beautiful symphony against the red walls of history.</p>
+      </div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://i.pinimg.com/avif/1200x/cd/aa/f5/cdaaf5da7c568e0a827e961d177af2c6.avf" alt="Generations">
+      <div class="overlay">
+        <h3>The Silent Heirloom</h3>
+        <p>A grandmother, mother, and daughter. In this quiet ritual of oiling hair, secrets are passed down not through words, but through the gentle rhythm of hands that have nurtured three generations.</p>
+      </div>
+    </div>
+
+    <div class="gallery-item monochrome">
+      <img src="https://i.pinimg.com/1200x/1e/56/1b/1e561bdb5c7bce458e8dc70843c0afab.jpg" alt="Tea Strainer">
+      <div class="overlay">
+        <h3>The Brew Master</h3>
+        <p>Steam rises in a monochrome swirl. The chaiwallah’s focus never wavers as he strains the golden liquid, a daily dance of heat and hospitality performed on a soot-stained street corner.</p>
+      </div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://i.pinimg.com/736x/f2/3a/65/f23a653fd3278365347251d010a48e25.jpg" alt="Shopkeeper">
+      <div class="overlay">
+        <h3>Sweet Negotiations</h3>
+        <p>A pocketful of change and wide-eyed wonder. The local shopkeeper smiles as he counts out colorful toffees, knowing he’s not just selling candy, but the highlight of a child's afternoon.</p>
+      </div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://i.pinimg.com/736x/fa/be/63/fabe63eefbe6a1ab1035f5bbc9baad5d.jpg" alt="Gajra Seller">
+      <div class="overlay">
+        <h3>Fragrance of the Streets</h3>
+        <p>With hands weathered by time, she weaves jasmine and marigold. Her gajras bring a fleeting sweetness to the humid air, a splash of white and orange against the gray pavement.</p>
+      </div>
+    </div>
+
+    <div class="gallery-item">
+  <img src="https://i.pinimg.com/736x/2a/49/72/2a49726f241569153b1eb8367e742e85.jpg" alt="Man with Dog">
+  <div class="overlay">
+    <h3>A Gentle Pause</h3>
+    <p>On a busy street corner, time seemed to slow. An elderly man bent down as a playful dog rose to meet him, paws pressed against his chest. In that fleeting embrace, the noise of rickshaws and posters faded away—leaving only a quiet exchange of trust and affection. It was a reminder that amidst the chaos of the city, tenderness still finds its place.</p>
+  </div>
+</div>
+
+  </div>
+
+</body>
+</html>
